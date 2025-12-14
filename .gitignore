@@ -101,3 +101,5 @@ logs/
 *.tmp
 backups/gz/
 *.pdf
+htmlcov/
+test_results.log
