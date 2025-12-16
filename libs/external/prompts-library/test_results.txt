@@ -1,0 +1,68 @@
+
+╔====================================================================╗
+║                                                                    ║
+║                    提示词库（prompts-library）完整功能测试                     ║
+║                                                                    ║
+╚====================================================================╝
+
+======================================================================
+MODULE: main.py (控制器)
+======================================================================
+✓ PASS: get_repo_root
+       └─ repo_root = /home/engine/project/libs/external/prompts-library
+✓ PASS: list_excel_files
+       └─ Found 1 Excel files
+✓ PASS: list_excel_files_empty_dir
+       └─ Empty directory handled correctly
+✓ PASS: has_prompt_files
+       └─ Prompt file detection works
+✓ PASS: has_prompt_files_no_match
+       └─ No false positives for regular files
+✓ PASS: list_doc_sets
+       └─ Found 2 doc set(s)
+✓ PASS: build_candidates
+       └─ Built 3 candidates (Excel: 1, Docs: 2)
+✓ PASS: parse_args_defaults
+       └─ Default arguments parsed correctly
+✓ PASS: parse_args_with_select
+       └─ Select argument parsed correctly
+
+======================================================================
+MODULE: start_convert.py (启动器)
+======================================================================
+✓ PASS: ts_from_path
+       └─ Timestamp: 2025_1216_140019 (length: 16)
+✓ PASS: find_xlsx_files
+       └─ Found 2 XLSX files
+✓ PASS: has_prompt_files
+       └─ Prompt files detected in start_convert
+✓ PASS: load_module_dynamic
+       └─ Dynamic module loading works
+
+======================================================================
+MODULE: convert_local.py (转换引擎 - 核心模块)
+======================================================================
+✓ PASS: ExcelPromptConverter_init
+       └─ ExcelPromptConverter initialized successfully
+✓ PASS: sanitize_filename
+       └─ Sanitized: 'Hello/World:Invalid|Chars' → 'HelloWorldInvalidChars'
+✓ PASS: load_config_missing
+       └─ Missing config handled correctly
+
+======================================================================
+INTEGRATION TESTS (集成测试)
+======================================================================
+✓ PASS: candidate_selection_flow
+       └─ Integration flow: 3 candidates, ts=2025_1216_140019
+✓ PASS: excel_path_resolution
+       └─ Path resolution: prompt_excel/test.xlsx → test.xlsx
+✓ PASS: nested_docs_detection
+       └─ Detected 2 nested doc set(s)
+
+======================================================================
+测试汇总
+======================================================================
+
+总计:  19 个测试
+通过:  19 个 (100%)
+失败:  0 个
